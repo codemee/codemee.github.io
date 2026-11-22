@@ -102,6 +102,7 @@ h3 { margin: 0; }
 .tool-icon:hover, .tool-link:hover, .tool-arrow:hover { color: var(--orange); }
 .all-projects { margin: 26px 0 0; }
 .tool-name > .platform { display: block; color: var(--accent); font-family: Consolas, monospace; font-size: var(--font-small); margin-top: 9px; }
+.tool-name > .tool-ai { display: block; font-size: var(--font-small); line-height: 1.7; margin-top: 7px; }
 .tool-name > .tool-inspiration { display: block; font-size: var(--font-small); line-height: 1.7; margin-top: 7px; }
 .tool-downloads { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .tool-download { min-height: 44px; display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent); font-size: var(--font-small); line-height: 1.5; }

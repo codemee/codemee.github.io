@@ -3,7 +3,7 @@
 - avatar.png：codemee 的公開 GitHub 頭像。
 - repdf.png：codemee/repdf 的 src/repdf/assets/repdf.png（2026-11-11 更新）。
 - rgpdf.svg：codemee/rgpdf 的 src/rgpdf/assets/rgpdf.svg。
-- picview.png：codemee/picview 的 src/picview/assets/picview-icon.png。
+- picview.png：codemee/picview 的 src/picview/assets/picview-icon.png（2026-11-22 更新）。
 - prkit.svg：codemee/prkit 的 src/prkit/icon.py 中 TRAY_ICON_SVG。
 - fshot.svg：依 codemee/fshot 的 src/fshot/icons.py 中 camera_icon 原始座標與顏色轉寫。
 - feditor.png：codemee/feditor 的 ui/assets/icon.png（2026-11-18 更新）。
