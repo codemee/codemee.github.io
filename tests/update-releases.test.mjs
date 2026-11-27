@@ -15,7 +15,7 @@ test('updater authenticates server-side and saves only public release fields', a
     const repo = url.split('/')[5];
     return {ok: true, json: async () => ({...fixtures[repo], body: 'ignored', author: {login: 'ignored'}})};
   }});
-  assert.equal(requests.length, 8);
+  assert.equal(requests.length, repositories.length);
   assert.equal(requests[0].options.headers.Authorization, 'Bearer test-token');
   for (const repo of repositories) {
     assert.equal(data.tools[repo].checkedAt, now);

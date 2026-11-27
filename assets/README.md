@@ -10,4 +10,6 @@
 - tubetran.svg：codemee/tubetran 的 tubetran/static/logo/tubetran-light-icon.svg。
 - mvapp.png：codemee/mvapp 的 assets/icon.png。
 
+- mathtran.png：codemee/mathtran 的 docs/images/icon.png（2026-11-27 新增）。
+
 所有圖片保存在本地，不需連線至 GitHub 即可顯示。

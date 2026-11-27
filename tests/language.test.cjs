@@ -211,7 +211,7 @@ test("each page load bypasses fresh release caches and the browser HTTP cache", 
   }
 });
 
-test("all eight tools share one same-origin request and show the snapshot check time", async () => {
+test("all nine tools share one same-origin request and show the snapshot check time", async () => {
   const data = JSON.parse(fs.readFileSync(path.join(root, 'releases.json'), 'utf8'));
   const states = Object.entries(data.tools).map(([repo]) => {
     const status = element(), windows = element({dataset: {extension: 'zip'}}), dmg = element();
@@ -245,7 +245,7 @@ test("malformed or missing snapshot entries keep the original download links", a
 
 test("verified release assets select application ZIPs and retain FEditor EXE downloads", async () => {
   for (const language of ["en", "zh-Hant"]) {
-    for (const repo of ["fshot", "repdf", "rgpdf", "picview", "prkit", "feditor", "mvapp", "tubetran"]) {
+    for (const repo of ["fshot", "repdf", "rgpdf", "picview", "prkit", "feditor", "mvapp", "tubetran", "mathtran"]) {
       const ui = await runMain(language, false, null, false, null, { repo, release: releases[repo], windowsOnly: repo === "mvapp" });
       const extension = repo === "feditor" || repo === "mvapp" ? "exe" : "zip";
       assert.equal(ui.releaseState.requestedUrl, "releases.json");
@@ -435,10 +435,10 @@ test("both static pages keep all tools, download URLs, images, and contact links
   const targets = html => [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(match => match[1]).sort();
   assert.deepEqual(targets(en), targets(zh));
   for (const html of [zh, en]) {
-    assert.equal((html.match(/class="tool"/g) || []).length, 8);
-    assert.equal((html.match(/class="tool-download"/g) || []).length, 15);
-    assert.equal((html.match(/data-format="windows"/g) || []).length, 8);
-    assert.equal((html.match(/data-format="dmg"/g) || []).length, 7);
+    assert.equal((html.match(/class="tool"/g) || []).length, 9);
+    assert.equal((html.match(/class="tool-download"/g) || []).length, 17);
+    assert.equal((html.match(/data-format="windows"/g) || []).length, 9);
+    assert.equal((html.match(/data-format="dmg"/g) || []).length, 8);
     const mvapp = html.match(/<div class="tool" id="mvapp">.*?<\/p>.*?<\/div><\/div><a class="tool-arrow"[^]*?<\/a><\/div>/)?.[0];
     assert.ok(mvapp);
     assert.doesNotMatch(mvapp, /data-format="dmg"/);

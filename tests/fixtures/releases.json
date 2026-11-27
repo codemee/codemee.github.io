@@ -210,5 +210,30 @@
         "browser_download_url": "https://github.com/codemee/tubetran/releases/download/v0.1.9/TubeTran-v0.1.9-windows-x64.zip.sha256"
       }
     ]
+  },
+  "mathtran": {
+    "tag_name": "v0.1.4",
+    "assets": [
+      {
+        "name": "MathTran-0.1.4-macos-arm64.dmg",
+        "browser_download_url": "https://github.com/codemee/mathtran/releases/download/v0.1.4/MathTran-0.1.4-macos-arm64.dmg"
+      },
+      {
+        "name": "mathtran-0.1.4-py3-none-any.whl",
+        "browser_download_url": "https://github.com/codemee/mathtran/releases/download/v0.1.4/mathtran-0.1.4-py3-none-any.whl"
+      },
+      {
+        "name": "MathTran-0.1.4-windows-x64.zip",
+        "browser_download_url": "https://github.com/codemee/mathtran/releases/download/v0.1.4/MathTran-0.1.4-windows-x64.zip"
+      },
+      {
+        "name": "mathtran-0.1.4.tar.gz",
+        "browser_download_url": "https://github.com/codemee/mathtran/releases/download/v0.1.4/mathtran-0.1.4.tar.gz"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "browser_download_url": "https://github.com/codemee/mathtran/releases/download/v0.1.4/SHA256SUMS.txt"
+      }
+    ]
   }
 }
