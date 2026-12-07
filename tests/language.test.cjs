@@ -211,7 +211,7 @@ test("each page load bypasses fresh release caches and the browser HTTP cache", 
   }
 });
 
-test("all nine tools share one same-origin request and show the snapshot check time", async () => {
+test("all ten tools share one same-origin request and show the snapshot check time", async () => {
   const data = JSON.parse(fs.readFileSync(path.join(root, 'releases.json'), 'utf8'));
   const states = Object.entries(data.tools).map(([repo]) => {
     const status = element(), windows = element({dataset: {extension: 'zip'}}), dmg = element();
@@ -245,16 +245,15 @@ test("malformed or missing snapshot entries keep the original download links", a
 
 test("verified release assets select application ZIPs and retain FEditor EXE downloads", async () => {
   for (const language of ["en", "zh-Hant"]) {
-    for (const repo of ["fshot", "repdf", "rgpdf", "picview", "prkit", "feditor", "mvapp", "tubetran", "mathtran"]) {
-      const ui = await runMain(language, false, null, false, null, { repo, release: releases[repo], windowsOnly: repo === "mvapp" });
+    for (const repo of ["fshot", "repdf", "rgpdf", "picview", "prkit", "feditor", "mvapp", "tubetran", "mathtran", "pdftran"]) {
+      const ui = await runMain(language, false, null, false, null, { repo, release: releases[repo] });
       const extension = repo === "feditor" || repo === "mvapp" ? "exe" : "zip";
       assert.equal(ui.releaseState.requestedUrl, "releases.json");
       assert.ok(ui.links.exe.href.endsWith("." + extension));
       assert.doesNotMatch(ui.links.exe.href, /licenses|sha256/i);
       assert.equal(ui.links.exe.textContent, "↓ Windows ." + extension);
       assert.equal(ui.links.exe.dataset.extension, extension);
-      if (repo === "mvapp") assert.equal(ui.links.dmg, null);
-      else assert.ok(ui.links.dmg.href.endsWith(".dmg"));
+      assert.ok(ui.links.dmg.href.endsWith(".dmg"));
     }
   }
 });
@@ -269,16 +268,19 @@ test("ZIP upgrades win over legacy EXEs and ignore source, licenses, checksums, 
   assert.equal(legacy.links.exe.textContent, "↓ Windows .exe");
 });
 
-test("mvApp remains Windows-only and automatically follows future ZIP packaging", async () => {
+test("mvApp supports macOS and automatically follows future ZIP packaging", async () => {
   const ui = await runMain("en", false, null, false, null, {
-    repo: "mvapp", tool: "mvApp", windowsOnly: true,
+    repo: "mvapp", tool: "mvApp",
     release: { tag_name: "v2", assets: [
       { name: "mvapp.exe", browser_download_url: "https://github.com/codemee/mvapp/releases/download/v2/mvapp.exe" },
-      { name: "mvapp.zip", browser_download_url: "https://github.com/codemee/mvapp/releases/download/v2/mvapp.zip" }
+      { name: "mvapp.zip", browser_download_url: "https://github.com/codemee/mvapp/releases/download/v2/mvapp.zip" },
+      { name: "mvApp-2-macos-arm64.dmg", browser_download_url: "https://github.com/codemee/mvApp/releases/download/v2/mvApp-2-macos-arm64.dmg" }
     ] }
   });
   assert.equal(ui.links.exe.href, "https://github.com/codemee/mvapp/releases/download/v2/mvapp.zip");
   assert.equal(ui.links.exe["aria-label"], "Download mvApp for Windows .zip");
+  assert.equal(ui.links.dmg.href, "https://github.com/codemee/mvApp/releases/download/v2/mvApp-2-macos-arm64.dmg");
+  assert.equal(ui.links.dmg["aria-label"], "Download mvApp for macOS .dmg (Apple Silicon)");
   assert.ok(ui.status.textContent.startsWith("Latest release v2"));
 });
 
@@ -435,13 +437,13 @@ test("both static pages keep all tools, download URLs, images, and contact links
   const targets = html => [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(match => match[1]).sort();
   assert.deepEqual(targets(en), targets(zh));
   for (const html of [zh, en]) {
-    assert.equal((html.match(/class="tool"/g) || []).length, 9);
-    assert.equal((html.match(/class="tool-download"/g) || []).length, 17);
-    assert.equal((html.match(/data-format="windows"/g) || []).length, 9);
-    assert.equal((html.match(/data-format="dmg"/g) || []).length, 8);
+    assert.equal((html.match(/class="tool"/g) || []).length, 10);
+    assert.equal((html.match(/class="tool-download"/g) || []).length, 20);
+    assert.equal((html.match(/data-format="windows"/g) || []).length, 10);
+    assert.equal((html.match(/data-format="dmg"/g) || []).length, 10);
     const mvapp = html.match(/<div class="tool" id="mvapp">.*?<\/p>.*?<\/div><\/div><a class="tool-arrow"[^]*?<\/a><\/div>/)?.[0];
     assert.ok(mvapp);
-    assert.doesNotMatch(mvapp, /data-format="dmg"/);
+    assert.match(mvapp, /data-format="dmg"/);
     assert.doesNotMatch(html, /All six tools support|六款工具皆支援/);
     assert.ok(html.indexOf('src="language.js"') < html.indexOf('href="style.css"'));
   }

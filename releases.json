@@ -195,13 +195,25 @@
       }
     },
     "mvapp": {
-      "checkedAt": "2026-11-15T11:09:21.509Z",
+      "checkedAt": "2026-12-07T02:09:20.923241+00:00",
       "release": {
-        "tag_name": "v0.1.3",
+        "tag_name": "v0.4.0",
         "assets": [
           {
+            "name": "mvApp-0.4.0-macos-arm64.dmg",
+            "browser_download_url": "https://github.com/codemee/mvApp/releases/download/v0.4.0/mvApp-0.4.0-macos-arm64.dmg"
+          },
+          {
+            "name": "mvApp-0.4.0-macos-arm64.dmg.sha256",
+            "browser_download_url": "https://github.com/codemee/mvApp/releases/download/v0.4.0/mvApp-0.4.0-macos-arm64.dmg.sha256"
+          },
+          {
             "name": "mvapp.exe",
-            "browser_download_url": "https://github.com/codemee/mvApp/releases/download/v0.1.3/mvapp.exe"
+            "browser_download_url": "https://github.com/codemee/mvApp/releases/download/v0.4.0/mvapp.exe"
+          },
+          {
+            "name": "mvapp.exe.sha256",
+            "browser_download_url": "https://github.com/codemee/mvApp/releases/download/v0.4.0/mvapp.exe.sha256"
           }
         ]
       }
@@ -262,6 +274,38 @@
           {
             "name": "SHA256SUMS.txt",
             "browser_download_url": "https://github.com/codemee/mathtran/releases/download/v0.1.4/SHA256SUMS.txt"
+          }
+        ]
+      }
+    },
+    "pdftran": {
+      "checkedAt": "2026-12-07T02:09:20.923241+00:00",
+      "release": {
+        "tag_name": "v0.5.0",
+        "assets": [
+          {
+            "name": "pdftran-0.5.0-py3-none-any.whl",
+            "browser_download_url": "https://github.com/codemee/PDFTran/releases/download/v0.5.0/pdftran-0.5.0-py3-none-any.whl"
+          },
+          {
+            "name": "pdftran-0.5.0.tar.gz",
+            "browser_download_url": "https://github.com/codemee/PDFTran/releases/download/v0.5.0/pdftran-0.5.0.tar.gz"
+          },
+          {
+            "name": "PDFTran-v0.5.0-macos-arm64.dmg",
+            "browser_download_url": "https://github.com/codemee/PDFTran/releases/download/v0.5.0/PDFTran-v0.5.0-macos-arm64.dmg"
+          },
+          {
+            "name": "PDFTran-v0.5.0-macos-arm64.dmg.sha256",
+            "browser_download_url": "https://github.com/codemee/PDFTran/releases/download/v0.5.0/PDFTran-v0.5.0-macos-arm64.dmg.sha256"
+          },
+          {
+            "name": "PDFTran-v0.5.0-windows-x64.zip",
+            "browser_download_url": "https://github.com/codemee/PDFTran/releases/download/v0.5.0/PDFTran-v0.5.0-windows-x64.zip"
+          },
+          {
+            "name": "PDFTran-v0.5.0-windows-x64.zip.sha256",
+            "browser_download_url": "https://github.com/codemee/PDFTran/releases/download/v0.5.0/PDFTran-v0.5.0-windows-x64.zip.sha256"
           }
         ]
       }

@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
-export const repositories = ['fshot', 'repdf', 'rgpdf', 'picview', 'prkit', 'feditor', 'mvapp', 'tubetran', 'mathtran'];
+export const repositories = ['fshot', 'repdf', 'rgpdf', 'picview', 'prkit', 'feditor', 'mvapp', 'tubetran', 'mathtran', 'pdftran'];
 
 export function snapshot(repo, release) {
   if (typeof release?.tag_name !== 'string' || !release.tag_name || !Array.isArray(release.assets) || !release.assets.length) throw Error('Invalid release');

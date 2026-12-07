@@ -13,3 +13,5 @@
 - mathtran.png：codemee/mathtran 的 docs/images/icon.png（2026-11-27 新增）。
 
 所有圖片保存在本地，不需連線至 GitHub 即可顯示。
+
+- pdftran.svg：codemee/PDFTran 的 src/pdftran/static/logo/pdftran.svg（2026-12-07 新增）。

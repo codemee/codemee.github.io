@@ -153,7 +153,7 @@
           asset = release.assets.find(item => pattern.test(item.name) && item.name.toLowerCase().endsWith("." + extension));
           if (asset) break;
         }
-      } else if (repo !== "mvapp") {
+      } else {
         const pattern = repo === "feditor" ? /^feditor-macos(?:-arm64)?\.dmg$/i : /macos-arm64\.dmg$/i;
         asset = release.assets.find(item => pattern.test(item.name));
       }
